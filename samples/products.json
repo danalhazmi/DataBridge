@@ -1,0 +1,122 @@
+[
+  {
+    "product_id": "P001",
+    "product": "Industrial sensor 1",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P002",
+    "product": "Network gateway 1",
+    "category": "Components"
+  },
+  {
+    "product_id": "P003",
+    "product": "Control module 1",
+    "category": "Infrastructure"
+  },
+  {
+    "product_id": "P004",
+    "product": "Power supply 1",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P005",
+    "product": "Optical transceiver 1",
+    "category": "Components"
+  },
+  {
+    "product_id": "P006",
+    "product": "Edge controller 1",
+    "category": "Infrastructure"
+  },
+  {
+    "product_id": "P007",
+    "product": "Industrial sensor 2",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P008",
+    "product": "Network gateway 2",
+    "category": "Components"
+  },
+  {
+    "product_id": "P009",
+    "product": "Control module 2",
+    "category": "Infrastructure"
+  },
+  {
+    "product_id": "P010",
+    "product": "Power supply 2",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P011",
+    "product": "Optical transceiver 2",
+    "category": "Components"
+  },
+  {
+    "product_id": "P012",
+    "product": "Edge controller 2",
+    "category": "Infrastructure"
+  },
+  {
+    "product_id": "P013",
+    "product": "Industrial sensor 3",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P014",
+    "product": "Network gateway 3",
+    "category": "Components"
+  },
+  {
+    "product_id": "P015",
+    "product": "Control module 3",
+    "category": "Infrastructure"
+  },
+  {
+    "product_id": "P016",
+    "product": "Power supply 3",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P017",
+    "product": "Optical transceiver 3",
+    "category": "Components"
+  },
+  {
+    "product_id": "P018",
+    "product": "Edge controller 3",
+    "category": "Infrastructure"
+  },
+  {
+    "product_id": "P019",
+    "product": "Industrial sensor 4",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P020",
+    "product": "Network gateway 4",
+    "category": "Components"
+  },
+  {
+    "product_id": "P021",
+    "product": "Control module 4",
+    "category": "Infrastructure"
+  },
+  {
+    "product_id": "P022",
+    "product": "Power supply 4",
+    "category": "Hardware"
+  },
+  {
+    "product_id": "P023",
+    "product": "Optical transceiver 4",
+    "category": "Components"
+  },
+  {
+    "product_id": "P024",
+    "product": "Edge controller 4",
+    "category": "Infrastructure"
+  }
+]

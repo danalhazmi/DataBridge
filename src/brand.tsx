@@ -1,0 +1,2 @@
+import React from 'react';
+export const Brand=({small=false}:{small?:boolean})=><div className={'brand '+(small?'small':'')}><span className="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 28 24 10 42 28 24 46Z" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinejoin="round"/><path d="M6 18 24 36 42 18 24 0Z" fill="none" stroke="#6ca8ef" strokeWidth="3.5" strokeLinejoin="round"/></svg></span><span>DataBridge<span className="brand-dot">.</span></span></div>;
