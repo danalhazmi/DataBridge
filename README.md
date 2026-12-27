@@ -192,7 +192,7 @@ In Python mode, a SQL transaction persists the run summary and both result sets.
 The integration architecture connects order transactions with customer and product reference datasets through a defined extract, validate, transform and load workflow.
 
 <p align="center">
-  <img src="assets/10-system-architecture.png" width="80%" alt="DataBridge system architecture and logical integration flow">
+  <img src="assets/10-system-architecture-diagram.png" width="80%" alt="DataBridge system architecture and logical integration flow">
 </p>
 
 The local database separates execution metadata from accepted and quarantined records.
@@ -240,7 +240,7 @@ DataBridge/
 │   ├── 07-data-quality.webp
 │   ├── 08-data-explorer.webp
 │   ├── 09-execution-history.webp
-│   ├── 10-system-architecture.png
+│   ├── 10-system-architecture-diagram.png
 │   └── 11-architecture-focus.webp
 ├── backend/                 # FastAPI, Python ETL, SQL persistence
 ├── docs/                    # Arabic setup and technical design
