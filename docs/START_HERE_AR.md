@@ -1,6 +1,6 @@
 # DataBridge | دليل التشغيل
 
-[رابط نسخة الويب التفاعلية العامة بعد تفعيل GitHub Pages](https://danalhazmi.github.io/DataBridge/)
+[رابط نسخة الويب التفاعلية العامة](https://danalhazmi.github.io/DataBridge/)
 
 ## التجربة الكاملة على Windows
 1. فك الضغط عن الملف ثم افتح مجلد DataBridge في VS Code: File > Open Folder.
