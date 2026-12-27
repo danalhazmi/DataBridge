@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://danalhazmi.github.io/DataBridge/"><strong>VIEW INTERACTIVE PLATFORM → (after Pages deployment)</strong></a>
+  <a href="https://danalhazmi.github.io/DataBridge/"><strong>VIEW INTERACTIVE PLATFORM →</strong></a>
 </p>
 
 <p align="center">
@@ -221,7 +221,7 @@ DataBridge/
 
 ## 07 | INSTALLATION & EXECUTION
 
-After GitHub Pages deployment, try the [public interactive platform](https://danalhazmi.github.io/DataBridge/), or run the complete local Python workspace below.
+Try the [public interactive platform](https://danalhazmi.github.io/DataBridge/), or run the complete local Python workspace below.
 
 ### Windows
 
