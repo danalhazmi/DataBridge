@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/databridge-banner.png" width="100%" alt="DataBridge Enterprise Data Integration & Quality Platform">
+  <img src="assets/databridge-banner.webp" width="100%" alt="DataBridge Enterprise Data Integration & Quality Platform">
 </p>
 
 <h1 align="center">DATABRIDGE</h1>
@@ -39,7 +39,7 @@ The project addresses three questions:
 
 1. How can diverse source fields be mapped into a consistent target schema?
 2. How can invalid records be identified, explained, and isolated before loading?
-3. How can processing results and data lineage be presented in a clear operational workspace?
+3. How can processing results and the integration flow be presented in a clear operational workspace?
 
 <br>
 
@@ -73,17 +73,17 @@ The platform organizes the integration lifecycle into a series of connected oper
 An introduction to the integration workflow and interactive workspace.
 
 <p align="center">
-  <img src="assets/db-01-landing.jpg" width="75%" alt="DataBridge product website">
+  <img src="assets/01-landing.webp" width="75%" alt="DataBridge product website">
 </p>
 
 <br>
 
 ### Operations Overview
 
-Key processing metrics, quality trends and pipeline summary, calculated from execution results.
+Key processing metrics, quality distribution and pipeline summary, calculated from execution results.
 
 <p align="center">
-  <img src="assets/db-02-overview.jpg" width="75%" alt="Operations overview">
+  <img src="assets/02-operations-overview.webp" width="75%" alt="Operations overview">
 </p>
 
 <br>
@@ -93,7 +93,7 @@ Key processing metrics, quality trends and pipeline summary, calculated from exe
 Source inventory, file inspection and dataset imports.
 
 <p align="center">
-  <img src="assets/db-03-sources.jpg" width="75%" alt="Data sources">
+  <img src="assets/03-data-sources.webp" width="75%" alt="Data sources">
 </p>
 
 <br>
@@ -103,7 +103,7 @@ Source inventory, file inspection and dataset imports.
 An interactive editor for the supported sequential extraction, validation, transformation and loading workflow.
 
 <p align="center">
-  <img src="assets/db-04-pipeline.jpg" width="75%" alt="Pipeline studio">
+  <img src="assets/04-pipeline-studio.webp" width="75%" alt="Pipeline studio">
 </p>
 
 <br>
@@ -113,7 +113,11 @@ An interactive editor for the supported sequential extraction, validation, trans
 An interactive 3D representation of the integration architecture, with stage inspection, rotation, zoom and camera controls. The visualization represents the logical workflow rather than a connection to live physical infrastructure.
 
 <p align="center">
-  <img src="assets/db-05-architecture.jpg" width="75%" alt="3D integration architecture">
+  <img src="assets/05-architecture-3d.webp" width="75%" alt="3D integration architecture">
+</p>
+
+<p align="center">
+  <img src="assets/11-architecture-focus.webp" width="75%" alt="Focused inspection of the validation stage">
 </p>
 
 <br>
@@ -123,7 +127,7 @@ An interactive 3D representation of the integration architecture, with stage ins
 Source-to-target mappings for order records.
 
 <p align="center">
-  <img src="assets/db-06-mapping.jpg" width="75%" alt="Schema mapping">
+  <img src="assets/06-schema-mapping.webp" width="75%" alt="Schema mapping">
 </p>
 
 <br>
@@ -133,7 +137,7 @@ Source-to-target mappings for order records.
 Validation outcomes, rule findings and quarantined data.
 
 <p align="center">
-  <img src="assets/db-07-quality.jpg" width="75%" alt="Data quality">
+  <img src="assets/07-data-quality.webp" width="75%" alt="Data quality">
 </p>
 
 <br>
@@ -143,7 +147,7 @@ Validation outcomes, rule findings and quarantined data.
 Integrated order records and rejected-record inspection.
 
 <p align="center">
-  <img src="assets/db-08-data-explorer.jpg" width="75%" alt="Data explorer">
+  <img src="assets/08-data-explorer.webp" width="75%" alt="Data explorer">
 </p>
 
 <br>
@@ -153,7 +157,7 @@ Integrated order records and rejected-record inspection.
 Recent runs and processing summaries.
 
 <p align="center">
-  <img src="assets/db-09-history.jpg" width="75%" alt="Execution history">
+  <img src="assets/09-execution-history.webp" width="75%" alt="Execution history">
 </p>
 
 <br>
@@ -226,17 +230,18 @@ See [technical design](docs/TECHNICAL_DESIGN.md) for the processing contract and
 ```text
 DataBridge/
 ├── assets/
-│   ├── databridge-banner.png
-│   ├── db-01-landing.jpg
-│   ├── db-02-overview.jpg
-│   ├── db-03-sources.jpg
-│   ├── db-04-pipeline.jpg
-│   ├── db-05-architecture.jpg
-│   ├── db-06-mapping.jpg
-│   ├── db-07-quality.jpg
-│   ├── db-08-data-explorer.jpg
-│   ├── db-09-history.jpg
-│   └── 10-system-architecture.png
+│   ├── databridge-banner.webp
+│   ├── 01-landing.webp
+│   ├── 02-operations-overview.webp
+│   ├── 03-data-sources.webp
+│   ├── 04-pipeline-studio.webp
+│   ├── 05-architecture-3d.webp
+│   ├── 06-schema-mapping.webp
+│   ├── 07-data-quality.webp
+│   ├── 08-data-explorer.webp
+│   ├── 09-execution-history.webp
+│   ├── 10-system-architecture.png
+│   └── 11-architecture-focus.webp
 ├── backend/                 # FastAPI, Python ETL, SQL persistence
 ├── docs/                    # Arabic setup and technical design
 ├── dist/                    # Prebuilt browser application
