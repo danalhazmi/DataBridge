@@ -13,7 +13,9 @@
 </p>
 
 <p align="center">
-  <a href="https://danalhazmi.github.io/DataBridge/"><strong>VIEW INTERACTIVE PLATFORM →</strong></a>
+  <a href="https://danalhazmi.github.io/DataBridge/">
+    <strong>VIEW INTERACTIVE PLATFORM →</strong>
+  </a>
 </p>
 
 <p align="center">
@@ -45,8 +47,11 @@ The project addresses three questions:
 
 ## 02 | SYSTEM CAPABILITIES
 
+The platform organizes the integration lifecycle into a series of connected operational views, from source ingestion and schema mapping to validation, execution and record inspection.
+
 | Area | Capability |
 |---|---|
+| **Operations Overview** | Review execution volumes, acceptance rates, quality findings and recent runs |
 | **Data Sources** | Import CSV and flat JSON, inspect files, assign source roles, and restore example datasets |
 | **Pipeline Studio** | Configure and execute a four-stage integration workflow; move nodes and validate required links |
 | **Schema Mapping** | Match input columns to canonical order fields and configure mappings |
@@ -61,7 +66,7 @@ The project addresses three questions:
 
 ---
 
-## 03 | PLATFORM
+## 03 | PLATFORM INTERFACE
 
 ### Product Website
 
@@ -103,6 +108,16 @@ An interactive editor for the supported sequential extraction, validation, trans
 
 <br>
 
+### 3D Architecture
+
+An interactive 3D representation of the integration architecture, with stage inspection, rotation, zoom and camera controls. The visualization represents the logical workflow rather than a connection to live physical infrastructure.
+
+<p align="center">
+  <img src="assets/db-05-architecture.jpg" width="75%" alt="3D integration architecture">
+</p>
+
+<br>
+
 ### Schema Mapping
 
 Source-to-target mappings for order records.
@@ -133,16 +148,6 @@ Integrated order records and rejected-record inspection.
 
 <br>
 
-### 3D Architecture
-
-Interactive procedural infrastructure visualization with stage inspection, camera controls, and a software 3D fallback.
-
-<p align="center">
-  <img src="assets/db-05-architecture.jpg" width="75%" alt="3D integration architecture">
-</p>
-
-<br>
-
 ### Execution History
 
 Recent runs and processing summaries.
@@ -155,11 +160,22 @@ Recent runs and processing summaries.
 
 ---
 
-## 04 | DATA QUALITY & EXECUTION
+## 04 | PIPELINE RESULTS & DATA QUALITY
 
 The bundled synthetic scenario begins with **1,264 order records**. With default mapping and validation settings, the tested engines accept **1,216 records** and quarantine **48 records** — an acceptance rate of approximately **96.2%**. These values are reproducible sample results, not live enterprise performance metrics.
 
-The workflow extracts source records, validates and standardizes order attributes, enriches valid orders from customer and product references, and returns accepted and rejected outputs. Multiple rule findings can refer to the same record.
+The example uses **120 customer reference records** and **24 product reference records** to validate and enrich order transactions.
+
+| Validation rule | Records flagged |
+|---|---:|
+| Missing required fields | 19 |
+| Invalid data types or values | 15 |
+| Duplicate order IDs | 14 |
+| Unmatched reference records | 19 |
+
+A record may be flagged by multiple rules. As a result, the rule counts overlap and do not sum to the number of quarantined orders.
+
+Valid records are standardized, converted to numeric values where applicable, and enriched with customer region and segment, product name and category. Rejected records retain their validation reasons for inspection and export.
 
 In Python mode, a SQL transaction persists the run summary and both result sets. In browser mode, processing takes place in the active browser session, with CSV export for retention.
 
@@ -167,14 +183,25 @@ In Python mode, a SQL transaction persists the run summary and both result sets.
 
 ---
 
-## 05 | ARCHITECTURE & TECHNOLOGY
+## 05 | ARCHITECTURE & DATA MODEL
 
-```text
-Order transactions ──────┐
-Customer reference ──────┼── Extract → Validate → Transform → Load
-Product reference ───────┘                  │                 │
-                                        Quarantine     Integrated records
-```
+The integration architecture connects order transactions with customer and product reference datasets through a defined extract, validate, transform and load workflow.
+
+<p align="center">
+  <img src="assets/10-system-architecture.png" width="80%" alt="DataBridge system architecture and logical integration flow">
+</p>
+
+The local database separates execution metadata from accepted and quarantined records.
+
+| Table | Purpose |
+|---|---|
+| **pipeline_runs** | Run identifier, execution time, record counts, acceptance rate and status |
+| **integrated_orders** | Standardized order attributes and joined customer and product reference fields |
+| **rejected_orders** | Rejected source records, row identifiers and validation reasons |
+
+The run identifier connects the integrated and rejected datasets to the corresponding execution. The local engine persists these records in a single SQL transaction.
+
+### Technology stack
 
 | Layer | Technology |
 |---|---|
@@ -198,7 +225,18 @@ See [technical design](docs/TECHNICAL_DESIGN.md) for the processing contract and
 
 ```text
 DataBridge/
-├── assets/                  # Banner and interface screenshots
+├── assets/
+│   ├── databridge-banner.png
+│   ├── db-01-landing.jpg
+│   ├── db-02-overview.jpg
+│   ├── db-03-sources.jpg
+│   ├── db-04-pipeline.jpg
+│   ├── db-05-architecture.jpg
+│   ├── db-06-mapping.jpg
+│   ├── db-07-quality.jpg
+│   ├── db-08-data-explorer.jpg
+│   ├── db-09-history.jpg
+│   └── 10-system-architecture.png
 ├── backend/                 # FastAPI, Python ETL, SQL persistence
 ├── docs/                    # Arabic setup and technical design
 ├── dist/                    # Prebuilt browser application
@@ -225,7 +263,7 @@ Try the [public interactive platform](https://danalhazmi.github.io/DataBridge/),
 
 ### Windows
 
-Extract the archive, open DataBridge in VS Code, and double-click `start-windows.bat`, or use:
+Clone or download the repository, open DataBridge in VS Code, and double-click `start-windows.bat`, or use:
 
 ```powershell
 python -m venv .venv
@@ -245,7 +283,7 @@ npm run dev
 
 ### Static deployment
 
-The prebuilt browser application is available on the `gh-pages` deployment branch. Enable GitHub Pages using **Deploy from a branch**, select `gh-pages` and `/ (root)`, then save. The optional GitHub Actions workflow supports future automated builds if you switch the publishing source. The browser version processes data locally in memory without connecting to the SQL server. For more details, see the [Arabic guide](docs/START_HERE_AR.md).
+The [public interactive platform](https://danalhazmi.github.io/DataBridge/) is published on GitHub Pages from the `gh-pages` deployment branch. The optional GitHub Actions workflow supports future automated builds if the publishing source is switched to Actions. The browser version processes data locally in memory without connecting to the SQL server. For more details, see the [Arabic guide](docs/START_HERE_AR.md).
 
 ### Project scope
 
