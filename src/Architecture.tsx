@@ -13,7 +13,7 @@ const DESCRIPTIONS = [
  ['Transformation','Normalize fields and enrich with customer and product attributes','Processing'],
  ['Destination','Integrated orders and quarantined exceptions','SQL / Export']
 ];
-export function Architecture({hero=false,run,sourceCount=3,busy=false}:{hero?:boolean;run?:Run;sourceCount?:number;busy?:boolean}){
+export function Architecture({hero=false,prominent=false,run,sourceCount=3,busy=false}:{hero?:boolean;prominent?:boolean;run?:Run;sourceCount?:number;busy?:boolean}){
  const host=useRef<HTMLDivElement>(null), view=useRef<HTMLDivElement>(null), reset=useRef<()=>void>(()=>{}), orbit=useRef<()=>void>(()=>{}), focus=useRef<(i:number)=>void>(()=>{}); 
  const [active,setActive]=useState(1),[failed,setFailed]=useState(false),[rotating,setRotating]=useState(false);
  const dynamic=useRef({run,busy,sourceCount});dynamic.current={run,busy,sourceCount};
@@ -96,10 +96,10 @@ export function Architecture({hero=false,run,sourceCount=3,busy=false}:{hero?:bo
    reset.current=()=>{camera.position.copy(initial);ctl.target.set(0,.7,0);ctl.autoRotate=false;ctl.update();ring.visible=false;setRotating(false)};
    orbit.current=()=>{ctl.autoRotate=!ctl.autoRotate;setRotating(ctl.autoRotate)};
    focus.current=(i)=>{selected=i;setActive(i);ring.visible=true;ring.position.x=centers[i][0];ctl.target.set(centers[i][0],1,0);camera.position.set(centers[i][0]+4.8,4.3,6.7);ctl.update()};
-   const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};const ro=new ResizeObserver(resize);ro.observe(el);resize();
+   const resize=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;camera.aspect=w/h;if(prominent)camera.zoom=Math.min(1.5,Math.max(.9,camera.aspect*.75));camera.updateProjectionMatrix();renderer.setSize(w,h,false)};const ro=new ResizeObserver(resize);ro.observe(el);resize();
    let frame=0;function draw(time:number){frame=requestAnimationFrame(draw);ctl.update();pulses.forEach((p,i)=>{p.visible=dynamic.current.busy;p.position.copy(curves[i].getPoint((time*.0007+i*.13)%1))});renderer.render(scene,camera)}frame=requestAnimationFrame(draw);
    return()=>{cancelAnimationFrame(frame);ro.disconnect();renderer.domElement.removeEventListener('pointerdown',onDown);renderer.domElement.removeEventListener('pointerup',onUp);ctl.dispose();scene.traverse(o=>{if(o instanceof T.Mesh||o instanceof T.LineSegments){o.geometry.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())}});env.dispose();pmrem.dispose();renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove()};
- },[hero]);
+ },[hero,prominent]);
  return <div className={'architecture '+(hero?'hero-architecture':'')} ref={view}>
     <div className="arch-canvas" ref={host}>{failed&&<div className="webgl-fallback">3D rendering requires WebGL. The pipeline and data tools remain available.</div>}</div>
     {!hero&&<><div className="arch-toolbar"><span className="eyebrow">INTERACTIVE ARCHITECTURE</span><div><button className="dark-btn" onClick={()=>focus.current(active)}><Focus size={15}/> Focus</button><button className="dark-btn" aria-pressed={rotating} onClick={()=>orbit.current()}><Rotate3D size={15}/> Orbit</button><button className="dark-btn" onClick={()=>reset.current()}><RotateCcw size={15}/> Reset</button><button className="dark-btn" title="Full screen" onClick={()=>{if(document.fullscreenElement)void document.exitFullscreen();else void view.current?.requestFullscreen?.()}}><Maximize2 size={15}/></button></div></div>

@@ -19,3 +19,32 @@
 /* Studio canvas gets the full workspace width instead of shrinking graph text. */
 .studio{grid-template-columns:1fr}.studio-config .config-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}.studio-config .config-body p{grid-column:1/-1}.studio-config .config-body .full{width:auto;justify-self:start}.flow-canvas{height:320px}.flow-stage{width:200px}.flow-stage p{font-size:11px}.flow-stage-bottom{font-size:11px}.studio-config .config-bottom{flex-direction:row;gap:15px;align-items:center}.page-header{margin:5px 0 2px}.app-topbar{position:relative}.hero-copy h1{letter-spacing:-.068em}.hero-visual .hero-architecture{cursor:grab}.hero-visual .hero-architecture:active{cursor:grabbing}.workspace-selector>svg{display:none}
 @media(max-width:600px){.studio-config .config-body{grid-template-columns:1fr}.studio-config .config-body p{grid-column:auto}.studio-config .config-bottom{flex-wrap:wrap}.flow-canvas{height:320px}.studio-config .config-body .full{width:100%}.app-topbar{position:sticky}}
+
+/* Product landing: one entry point, compact hero, spacious architecture. */
+.landing-nav{padding-top:18px;padding-bottom:18px}
+.landing-nav nav{gap:32px}
+.landing-hero{min-height:0;scroll-margin-top:75px}
+.landing .hero-inner{min-height:0;padding-top:36px;padding-bottom:27px}
+.landing .hero-kicker{margin-bottom:18px}
+.landing .hero-copy h1{margin-bottom:20px}
+.landing .hero-copy>p{margin-bottom:21px}
+.landing .hero-note{margin-top:20px}
+.landing .hero-visual .hero-architecture{height:330px!important}
+.landing .hero-bottom{padding-top:16px;padding-bottom:16px}
+.landing-intro{scroll-margin-top:75px}
+@media(max-width:1150px) and (min-width:901px){
+ .landing .hero-inner{padding-top:32px;padding-bottom:24px}
+ .landing .hero-visual .hero-architecture{height:290px!important}
+}
+@media(max-width:900px){
+ .landing .hero-inner{padding-top:32px;padding-bottom:22px}
+ .landing .hero-visual{margin-top:22px}
+ .landing .hero-visual .hero-architecture{height:320px!important}
+}
+@media(max-width:600px){
+ .landing-nav{padding-top:15px;padding-bottom:15px}
+ .landing-nav nav{display:flex;gap:16px;font-size:11px}
+ .landing .hero-inner{padding-top:28px;padding-bottom:20px}
+ .landing .hero-copy h1{font-size:clamp(38px,10.7vw,53px)}
+ .landing .hero-visual .hero-architecture{height:235px!important}
+}
